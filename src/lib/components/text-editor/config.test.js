@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getEditorSetup, normalizeConfig } from './config.js';
 
 describe('normalizeConfig', () => {
@@ -13,7 +13,17 @@ describe('normalizeConfig', () => {
       defaultLanguage: 'plain',
       format: 'markdown',
       multiline: true,
+      extensions: [],
     });
+  });
+
+  it('keeps the given extensions and onEditorInit callback', () => {
+    const onEditorInit = vi.fn();
+    const extension = { name: 'custom/extension' };
+    const config = normalizeConfig({ extensions: [extension], onEditorInit });
+
+    expect(config.extensions).toEqual([extension]);
+    expect(config.onEditorInit).toBe(onEditorInit);
   });
 
   it('keeps the given values', () => {

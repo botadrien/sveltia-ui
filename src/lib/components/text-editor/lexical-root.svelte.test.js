@@ -309,4 +309,26 @@ describe('LexicalRoot', () => {
     expect(screen.container.querySelector('.lexical-root')).toBeNull();
     expect(store.inputValue).toBe('XYZ');
   });
+
+  it('calls the onEditorInit config callback with the editor once initialized, and its cleanup on removal', async () => {
+    const cleanup = vi.fn();
+    const onEditorInit = vi.fn(() => cleanup);
+    /** @type {ComponentProps<typeof EditorFixture>} */
+    const props = $state({ store: undefined, config: { onEditorInit } });
+    const screen = await render(EditorFixture, props);
+    const store = getEditorStore(props);
+
+    await vi.waitFor(() => {
+      expect(store.initialized).toBe(true);
+    });
+
+    // Called after the root element is set, with the live editor
+    expect(onEditorInit).toHaveBeenCalledTimes(1);
+    expect(onEditorInit).toHaveBeenCalledWith(store.editor);
+    expect(store.editor?.getRootElement()).toBe(screen.container.querySelector('.lexical-root'));
+    expect(cleanup).not.toHaveBeenCalled();
+
+    await screen.unmount();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
 });

@@ -42,6 +42,13 @@
    */
   let lexicalRoot = $state();
 
+  /**
+   * Cleanup function returned by the `onEditorInit` config callback, if any. Called when the editor
+   * is disposed.
+   * @type {(() => void) | undefined}
+   */
+  let cleanupEditorInit;
+
   const editable = $derived(!(disabled || readonly));
 
   $effect(() => {
@@ -272,6 +279,7 @@
       // root is removed. This does nothing if the change has been passed on already
       flush();
       unregister();
+      cleanupEditorInit?.();
       dispose();
       editor.setRootElement(null);
       editorStore.initialized = false;
@@ -285,6 +293,10 @@
     if (editorStore.editor && lexicalRoot) {
       editorStore.editor.setRootElement(lexicalRoot);
       editorStore.initialized = true;
+
+      const cleanup = editorStore.config.onEditorInit?.(editorStore.editor);
+
+      cleanupEditorInit = typeof cleanup === 'function' ? cleanup : undefined;
     }
   });
 </script>
