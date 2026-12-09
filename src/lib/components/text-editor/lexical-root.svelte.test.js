@@ -7,6 +7,7 @@ import {
   $createTextNode as createTextNode,
   $getRoot as getRoot,
   $getSelection as getSelection,
+  defineExtension,
 } from 'lexical';
 import EditorFixture from './editor-fixture.test.svelte';
 import LexicalRoot from './lexical-root.svelte';
@@ -310,11 +311,19 @@ describe('LexicalRoot', () => {
     expect(store.inputValue).toBe('XYZ');
   });
 
-  it('calls the onEditorInit config callback with the editor once initialized, and its cleanup on removal', async () => {
+  it('registers the given extensions with the editor once initialized, and their cleanups on removal', async () => {
     const cleanup = vi.fn();
-    const onEditorInit = vi.fn(() => cleanup);
+    /** @type {LexicalEditor | undefined} */
+    let registeredEditor;
+
+    const register = vi.fn((editor) => {
+      registeredEditor = editor;
+      return cleanup;
+    });
+
+    const extension = defineExtension({ name: 'test/extension', register });
     /** @type {ComponentProps<typeof EditorFixture>} */
-    const props = $state({ store: undefined, config: { onEditorInit } });
+    const props = $state({ store: undefined, config: { extensions: [extension] } });
     const screen = await render(EditorFixture, props);
     const store = getEditorStore(props);
 
@@ -322,9 +331,9 @@ describe('LexicalRoot', () => {
       expect(store.initialized).toBe(true);
     });
 
-    // Called after the root element is set, with the live editor
-    expect(onEditorInit).toHaveBeenCalledTimes(1);
-    expect(onEditorInit).toHaveBeenCalledWith(store.editor);
+    // Registered during the editor build, with the live editor
+    expect(register).toHaveBeenCalledTimes(1);
+    expect(registeredEditor).toBe(store.editor);
     expect(store.editor?.getRootElement()).toBe(screen.container.querySelector('.lexical-root'));
     expect(cleanup).not.toHaveBeenCalled();
 

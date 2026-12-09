@@ -14,7 +14,7 @@
   import ToolbarWrapper from './toolbar/toolbar-wrapper.svelte';
 
   /**
-   * @import { AnyLexicalExtension, LexicalEditor } from 'lexical';
+   * @import { AnyLexicalExtension } from 'lexical';
    * @import {
    * EditorCommonProps,
    * FormFieldStateProps,
@@ -32,9 +32,6 @@
    * @property {boolean} [showLanguageSwitcher] Whether to show the language selector.
    * @property {AnyLexicalExtension[]} [extensions] Additional Lexical extensions the editor is
    * built with, like ones registering custom nodes or commands. Default: `[]`.
-   * @property {(editor: LexicalEditor) => void | (() => void)} [onEditorInit] Function called with
-   * the Lexical editor instance once it’s initialized, after its root element is set. It may return
-   * a function to call when the editor is disposed.
    */
 
   /**
@@ -48,7 +45,6 @@
     pending = $bindable(false),
     showLanguageSwitcher = false,
     extensions = [],
-    onEditorInit = undefined,
     flex = false,
     hidden = false,
     disabled = false,
@@ -86,7 +82,6 @@
     isCodeEditor: true,
     defaultLanguage: lang,
     extensions,
-    onEditorInit,
   };
 
   setContext('editorStore', editorStore);

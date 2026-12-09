@@ -426,9 +426,6 @@
  * `false`, it’s kept in a single paragraph without line breaks. Default: `true`.
  * @property {AnyLexicalExtension[]} [extensions] Additional Lexical extensions the editor is built
  * with, like ones registering custom nodes or commands. Default: `[]`.
- * @property {(editor: LexicalEditor) => void | (() => void)} [onEditorInit] Function called with
- * the Lexical editor instance once it’s initialized, after its root element is set. It may return
- * a function to call when the editor is disposed.
  */
 
 /**
