@@ -1,7 +1,7 @@
 /**
  * @import { Snippet } from 'svelte';
  * @import { Transformer } from '@lexical/markdown';
- * @import { LexicalEditor, LexicalNode } from 'lexical';
+ * @import { AnyLexicalExtension, LexicalEditor, LexicalNode } from 'lexical';
  */
 
 /**
@@ -424,6 +424,8 @@
  * @property {TextEditorValueFormat} [format] Format of the value. Default: `markdown`.
  * @property {boolean} [multiline] Whether the content can span multiple paragraphs and lines. With
  * `false`, it’s kept in a single paragraph without line breaks. Default: `true`.
+ * @property {AnyLexicalExtension[]} [extensions] Additional Lexical extensions the editor is built
+ * with, like ones registering custom nodes or commands. Default: `[]`.
  */
 
 /**

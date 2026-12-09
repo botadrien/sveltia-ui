@@ -14,6 +14,7 @@
   import ToolbarWrapper from './toolbar/toolbar-wrapper.svelte';
 
   /**
+   * @import { AnyLexicalExtension } from 'lexical';
    * @import {
    * EditorCommonProps,
    * FormFieldStateProps,
@@ -29,6 +30,8 @@
    * update {@link code}, which it does a moment later. Bind it to wait for the change before
    * reading the code, for example to save it. Read-only.
    * @property {boolean} [showLanguageSwitcher] Whether to show the language selector.
+   * @property {AnyLexicalExtension[]} [extensions] Additional Lexical extensions the editor is
+   * built with, like ones registering custom nodes or commands. Default: `[]`.
    */
 
   /**
@@ -41,6 +44,7 @@
     lang = $bindable('plain'),
     pending = $bindable(false),
     showLanguageSwitcher = false,
+    extensions = [],
     flex = false,
     hidden = false,
     disabled = false,
@@ -71,11 +75,13 @@
 
   const editorStore = createEditorStore();
 
+  // svelte-ignore state_referenced_locally
   editorStore.config = {
     ...editorStore.config,
     useMarkdownShortcuts: false,
     isCodeEditor: true,
     defaultLanguage: lang,
+    extensions,
   };
 
   setContext('editorStore', editorStore);

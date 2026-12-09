@@ -93,11 +93,14 @@ const createEditorExtension = ({
   hasHorizontalRule,
   hasTaskList,
   hasBlockSyntax,
+  extensions,
 }) =>
   defineExtension({
     name: '@sveltia/ui/editor',
     namespace: 'editor',
     dependencies: [
+      // Custom extensions first, so the editor’s own can take precedence over them
+      ...extensions,
       // `CodeNode` expects the editor to be built with `CodeExtension`, which also registers the
       // `CodeNode` and `CodeHighlightNode` nodes
       ...(hasCodeBlock ? [CodeExtension] : []),

@@ -20,6 +20,7 @@
   import TextEditorToolbar from './toolbar/text-editor-toolbar.svelte';
 
   /**
+   * @import { AnyLexicalExtension } from 'lexical';
    * @import {
    * EditorCommonProps,
    * FormFieldStateProps,
@@ -63,6 +64,8 @@
    * rich text editor.
    * @property {boolean} [useEmojiAutocomplete] Whether to autocomplete emojis when the user
    * types a shortcode, like `:smi`.
+   * @property {AnyLexicalExtension[]} [extensions] Additional Lexical extensions the editor is
+   * built with, like ones registering custom nodes or commands. Default: `[]`.
    */
 
   /**
@@ -83,6 +86,7 @@
     minimal = false,
     useMarkdownShortcuts = true,
     useEmojiAutocomplete = true,
+    extensions = [],
     hidden = false,
     disabled = false,
     readonly = false,
@@ -125,6 +129,7 @@
     useMarkdownShortcuts,
     useEmojiAutocomplete,
     format,
+    extensions,
   };
 
   setContext('editorStore', editorStore);

@@ -97,6 +97,31 @@ describe('initEditor', () => {
     dispose();
   });
 
+  it('builds the editor with the given additional extensions as dependencies', async () => {
+    const { buildEditorFromExtensions } = await import('@lexical/extension');
+
+    vi.mocked(buildEditorFromExtensions).mockClear();
+
+    const customExtension = { name: 'custom/extension' };
+
+    const { dispose } = initEditor({
+      components: [],
+      useMarkdownShortcuts: false,
+      isCodeEditor: false,
+      modes: [],
+      enabledButtons: [],
+      extensions: [customExtension],
+    });
+
+    // Custom extensions come first, so the editor’s own take precedence over them
+    const rootExtension = /** @type {{ dependencies: unknown[] }} */ (
+      vi.mocked(buildEditorFromExtensions).mock.calls[0][0]
+    );
+
+    expect(rootExtension.dependencies[0]).toBe(customExtension);
+    dispose();
+  });
+
   describe('tables', () => {
     /**
      * Initialize the editor with the given options, and get the extension dependencies passed to

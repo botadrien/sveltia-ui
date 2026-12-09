@@ -7,6 +7,7 @@ import {
   $createTextNode as createTextNode,
   $getRoot as getRoot,
   $getSelection as getSelection,
+  defineExtension,
 } from 'lexical';
 import EditorFixture from './editor-fixture.test.svelte';
 import LexicalRoot from './lexical-root.svelte';
@@ -308,5 +309,35 @@ describe('LexicalRoot', () => {
     flushSync();
     expect(screen.container.querySelector('.lexical-root')).toBeNull();
     expect(store.inputValue).toBe('XYZ');
+  });
+
+  it('registers the given extensions with the editor once initialized, and their cleanups on removal', async () => {
+    const cleanup = vi.fn();
+    /** @type {LexicalEditor | undefined} */
+    let registeredEditor;
+
+    const register = vi.fn((editor) => {
+      registeredEditor = editor;
+      return cleanup;
+    });
+
+    const extension = defineExtension({ name: 'test/extension', register });
+    /** @type {ComponentProps<typeof EditorFixture>} */
+    const props = $state({ store: undefined, config: { extensions: [extension] } });
+    const screen = await render(EditorFixture, props);
+    const store = getEditorStore(props);
+
+    await vi.waitFor(() => {
+      expect(store.initialized).toBe(true);
+    });
+
+    // Registered during the editor build, with the live editor
+    expect(register).toHaveBeenCalledTimes(1);
+    expect(registeredEditor).toBe(store.editor);
+    expect(store.editor?.getRootElement()).toBe(screen.container.querySelector('.lexical-root'));
+    expect(cleanup).not.toHaveBeenCalled();
+
+    await screen.unmount();
+    expect(cleanup).toHaveBeenCalledTimes(1);
   });
 });

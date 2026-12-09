@@ -13,7 +13,15 @@ describe('normalizeConfig', () => {
       defaultLanguage: 'plain',
       format: 'markdown',
       multiline: true,
+      extensions: [],
     });
+  });
+
+  it('keeps the given extensions', () => {
+    const extension = { name: 'custom/extension' };
+    const config = normalizeConfig({ extensions: [extension] });
+
+    expect(config.extensions).toEqual([extension]);
   });
 
   it('keeps the given values', () => {

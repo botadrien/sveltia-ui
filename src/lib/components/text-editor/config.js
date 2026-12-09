@@ -5,6 +5,7 @@
 import { limitToSingleLine } from './editing/single-line.js';
 
 /**
+ * @import { AnyLexicalExtension } from 'lexical';
  * @import {
  * TextEditorComponent,
  * TextEditorConfig,
@@ -20,6 +21,7 @@ import { limitToSingleLine } from './editing/single-line.js';
  * defaultLanguage: string,
  * format: TextEditorValueFormat,
  * multiline: boolean,
+ * extensions: AnyLexicalExtension[],
  * }} NormalizedEditorConfig
  */
 
@@ -40,6 +42,8 @@ import { limitToSingleLine } from './editing/single-line.js';
  * @property {boolean} hasTaskList Whether to support task lists.
  * @property {boolean} hasBlockSyntax Whether to support horizontal rules and tables in Markdown,
  * even without their buttons.
+ * @property {AnyLexicalExtension[]} extensions Additional Lexical extensions the editor is built
+ * with.
  */
 
 /**
@@ -57,6 +61,7 @@ export const normalizeConfig = ({
   defaultLanguage = 'plain',
   format = 'markdown',
   multiline = true,
+  extensions = [],
   ...rest
 }) =>
   /** @type {NormalizedEditorConfig} */ (
@@ -72,6 +77,7 @@ export const normalizeConfig = ({
       defaultLanguage,
       format,
       multiline,
+      extensions,
     })
   );
 
@@ -90,6 +96,7 @@ export const getEditorSetup = (config) => {
     defaultLanguage,
     format,
     multiline,
+    extensions,
   } = config;
 
   return {
@@ -100,6 +107,7 @@ export const getEditorSetup = (config) => {
     defaultLanguage,
     format,
     multiline,
+    extensions,
     hasCodeBlock: enabledButtons.includes('code-block') || isCodeEditor,
     hasTable: enabledButtons.includes('table') && !isCodeEditor,
     hasHorizontalRule: enabledButtons.includes('horizontal-rule') && !isCodeEditor,
